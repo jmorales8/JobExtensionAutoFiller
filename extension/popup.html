@@ -52,9 +52,13 @@
       #profile-status { display: block; min-height: 1.5em; margin-top: 8px; }
       #scan-status { margin: 8px 0 0; }
       #scan-results { margin: 8px 0 0; padding-inline-start: 20px; }
+      .resume { margin: 0 0 16px; }
+      .resume h2 { margin: 0 0 8px; font-size: 16px; }
+      #resume-status { display: block; margin: 8px 0; overflow-wrap: anywhere; }
     </style>
     <script src="scan-fields.js" defer></script>
     <script src="popup.js" defer></script>
+    <script src="resume.js" defer></script>
   </head>
   <body>
     <h1>Application profile</h1>
@@ -90,6 +94,14 @@
       </fieldset>
     </form>
     <output id="profile-status" role="status"></output>
+    <section class="resume" aria-labelledby="resume-heading">
+      <h2 id="resume-heading">Résumé</h2>
+      <label>Choose a résumé to save locally
+        <input id="resume-file" type="file" accept=".pdf,.doc,.docx,.rtf,.txt" disabled>
+      </label>
+      <output id="resume-status" role="status"></output>
+      <button id="remove-resume" type="button" hidden>Remove résumé</button>
+    </section>
     <button id="scan-page" type="button">Scan page</button>
     <p id="scan-status" role="status"></p>
     <ul id="scan-results" hidden></ul>

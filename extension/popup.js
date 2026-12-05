@@ -61,13 +61,17 @@ scanButton.addEventListener("click", async () => {
       func: scanProfileFields,
     });
 
-    for (const { label, count } of result) {
+    const { matches, hasExternalFrame } = result;
+    for (const { label, count } of matches) {
       const item = document.createElement("li");
       item.textContent = count === 1 ? label : `${label} (${count})`;
       scanResults.append(item);
     }
-    scanResults.hidden = result.length === 0;
-    scanStatus.textContent = result.length ? "Detected profile fields" : "No profile fields detected.";
+    scanResults.hidden = matches.length === 0;
+    const summary = matches.length ? "Detected profile fields." : "No profile fields detected.";
+    scanStatus.textContent = hasExternalFrame
+      ? `${summary} If the application is embedded, open the application directly and scan again.`
+      : summary;
   } catch {
     scanStatus.textContent = "Couldn’t scan this tab. Open a regular web page and try again.";
   } finally {
