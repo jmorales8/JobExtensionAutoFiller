@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Job Application Autofill</title>
+    <style>
+      :root { color-scheme: light dark; }
+      body {
+        box-sizing: border-box;
+        width: 340px;
+        margin: 0;
+        padding: 20px;
+        font: 14px/1.5 system-ui, sans-serif;
+      }
+      h1 { margin: 0 0 4px; font-size: 20px; }
+      p { margin: 0 0 16px; }
+      fieldset {
+        display: grid;
+        gap: 12px;
+        min-width: 0;
+        margin: 0;
+        padding: 0;
+        border: 0;
+      }
+      .row {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+      label { display: grid; gap: 4px; font-weight: 600; }
+      input {
+        box-sizing: border-box;
+        width: 100%;
+        padding: 7px 9px;
+        border: 1px solid GrayText;
+        border-radius: 5px;
+        background: Field;
+        color: FieldText;
+        font: inherit;
+        font-weight: 400;
+      }
+      button {
+        padding: 8px 12px;
+        border: 1px solid ButtonText;
+        border-radius: 5px;
+        background: ButtonFace;
+        color: ButtonText;
+        font: inherit;
+        font-weight: 600;
+      }
+      #profile-status { display: block; min-height: 1.5em; margin-top: 8px; }
+      #scan-status { margin: 8px 0 0; }
+      #scan-results { margin: 8px 0 0; padding-inline-start: 20px; }
+    </style>
+    <script src="scan-fields.js" defer></script>
+    <script src="popup.js" defer></script>
+  </head>
+  <body>
+    <h1>Application profile</h1>
+    <p>Your saved profile stays in this browser.</p>
+    <form id="profile-form" aria-label="Application profile" autocomplete="off">
+      <fieldset disabled>
+        <div class="row">
+          <label>First name
+            <input name="firstName" type="text">
+          </label>
+          <label>Last name
+            <input name="lastName" type="text">
+          </label>
+        </div>
+        <label>Email address
+          <input name="email" type="email">
+        </label>
+        <label>Phone number
+          <input name="phone" type="tel">
+        </label>
+        <div class="row">
+          <label>City
+            <input name="city" type="text">
+          </label>
+          <label>State or province
+            <input name="region" type="text">
+          </label>
+        </div>
+        <label>Country
+          <input name="country" type="text">
+        </label>
+        <button type="submit">Save profile</button>
+      </fieldset>
+    </form>
+    <output id="profile-status" role="status"></output>
+    <button id="scan-page" type="button">Scan page</button>
+    <p id="scan-status" role="status"></p>
+    <ul id="scan-results" hidden></ul>
+  </body>
+</html>

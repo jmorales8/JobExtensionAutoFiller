@@ -1,0 +1,11 @@
+{
+  "manifest_version": 3,
+  "name": "Job Application Autofill",
+  "version": "0.1.0",
+  "description": "Starter extension for filling out job applications.",
+  "permissions": ["storage", "activeTab", "scripting"],
+  "action": {
+    "default_title": "Job Application Autofill",
+    "default_popup": "popup.html"
+  }
+}
