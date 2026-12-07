@@ -68,7 +68,7 @@ scanButton.addEventListener("click", async () => {
       scanResults.append(item);
     }
     scanResults.hidden = matches.length === 0;
-    const summary = matches.length ? "Detected profile fields." : "No profile fields detected.";
+    const summary = matches.length ? "Detected application fields." : "No application fields detected.";
     scanStatus.textContent = hasExternalFrame
       ? `${summary} If the application is embedded, open the application directly and scan again.`
       : summary;
